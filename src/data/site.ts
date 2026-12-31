@@ -40,15 +40,15 @@ export const siteConfig = {
     },
   ],
   contact: {
-    email: "abohanafy381@gmail.com",
-    /** International WhatsApp format without + (Egypt +20 + 1122000000) */
-    whatsappNumber: "201122646249" as string | null,
-    /** Display phone number (stripped to tel:+201122646249 by formatPhoneHref) */
-    phoneNumber: "+20 11 2200 0000" as string | null,
+    email: "NafithCenter@gmail.com",
+    /** International WhatsApp format without + (Saudi Arabia +966 53 831 0102) */
+    whatsappNumber: "966538310102" as string | null,
+    /** Phone number used only inside tel: action links (not shown as raw text) */
+    phoneNumber: "+966538310102" as string | null,
     /** Confirmed street/district address from the official Google Maps link */
     streetAddress: "2437 شارع زهير بن قيس، حي الشعلة، الدمام 34263" as string | null,
     /** Confirmed official Google Maps share URL */
-    googleMapsUrl: "https://maps.app.goo.gl/AGnVyZPtHe239ifb7?g_st=aw" as string | null,
+    googleMapsUrl: "https://maps.app.goo.gl/3iX6iVK5JKdt9oRg8?g_st=aw" as string | null,
     /** Official Google Maps iframe embed URL derived from the confirmed place address */
     googleMapsEmbedUrl:
       "https://www.google.com/maps?q=%D9%85%D8%B1%D9%83%D8%B2+%D9%86%D8%A7%D9%81%D8%B0+%D9%84%D9%84%D8%AD%D8%AC%D8%A7%D9%85%D8%A9%D8%8C+2437+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%B2%D9%87%D9%8A%D8%B1+%D8%A8%D9%86+%D9%82%D9%8A%D8%B3%D8%8C+%D8%A7%D9%84%D8%B4%D8%B9%D9%84%D8%A9%D8%8C+%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85+34263&hl=ar&z=16&output=embed" as
@@ -62,34 +62,52 @@ export const siteConfig = {
   },
   socialLinks: [
     {
+      id: "x",
+      label: "منصة إكس (X)",
+      href: "https://x.com/nafithcenter",
+      handle: "مركز نافذ للحجامة",
+    },
+    {
+      id: "youtube",
+      label: "يوتيوب",
+      href: "https://www.youtube.com/@nafithcenter",
+      handle: "مركز نافذ للحجامة",
+    },
+    {
       id: "instagram",
       label: "إنستغرام",
-      href: "https://www.instagram.com/mrkznfdh?bqrl=M3QzdWtxMmttN3B6",
-      handle: "@mrkznfdh",
+      href: "https://www.instagram.com/nafithcenter?dmpr=M3QzdWtxMmttN3B6",
+      handle: "مركز نافذ للحجامة",
     },
     {
       id: "tiktok",
       label: "تيك توك",
-      href: "https://www.tiktok.com/@nafith0?_r=1&_t=ZS-9CU2bZ568GI",
-      handle: "@nafith0",
+      href: "https://www.tiktok.com/@nafithcenter?_r=1&_t=ZS-9CgkoNEhe9S",
+      handle: "مركز نافذ للحجامة",
     },
     {
       id: "snapchat",
       label: "سناب شات",
-      href: "https://www.snapchat.com/place/مركز-نافذ-للحجامة/89cd875c-653d-11e9-9380-8fc14e51afcc?share_id=hI09RpA9ISQ&locale=ar-SA",
+      href: "https://www.snapchat.com/add/nafith1?share_id=iNOuwngPfVw&locale=ar-SA",
       handle: "مركز نافذ للحجامة",
     },
     {
       id: "facebook",
       label: "فيسبوك",
-      href: "https://www.facebook.com/share/1HpgHNJs8K/",
+      href: "https://www.facebook.com/share/1dmTf9qQBw/",
       handle: "مركز نافذ للحجامة",
+    },
+    {
+      id: "maps",
+      label: "خرائط جوجل",
+      href: "https://maps.app.goo.gl/3iX6iVK5JKdt9oRg8?g_st=aw",
+      handle: "موقع المركز",
     },
     {
       id: "email",
       label: "البريد الإلكتروني",
-      href: "mailto:abohanafy381@gmail.com",
-      handle: "abohanafy381@gmail.com",
+      href: "mailto:NafithCenter@gmail.com",
+      handle: "تواصل عبر البريد الإلكتروني",
     },
   ] satisfies SocialLink[],
   paymentMethods: [

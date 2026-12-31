@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronLeft } from "lucide-react";
 import { HeartbeatLine } from "@/components/motion/primitives";
+import { siteConfig } from "@/data/site";
 
 type BreadcrumbItem = {
   label: string;
@@ -22,6 +23,24 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 export function PageHero({ eyebrow, title, description, breadcrumbs }: PageHeroProps) {
   const prefersReduced = useReducedMotion();
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: crumb.label,
+      ...(crumb.href
+        ? {
+            item:
+              crumb.href === "/"
+                ? siteConfig.siteUrl
+                : `${siteConfig.siteUrl}${crumb.href}`,
+          }
+        : {}),
+    })),
+  };
+
   const enter = (delay: number) =>
     prefersReduced
       ? {}
@@ -33,6 +52,10 @@ export function PageHero({ eyebrow, title, description, breadcrumbs }: PageHeroP
 
   return (
     <section className="relative overflow-hidden border-b border-surface-border bg-gradient-to-b from-white via-[#FAFBFB] to-[#F3F6F7] bg-clinic-grid">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div
         className="ambient-orb-crimson pointer-events-none absolute -left-28 -top-28 h-80 w-80 rounded-full"
         aria-hidden="true"

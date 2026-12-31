@@ -4,25 +4,36 @@ import { faqCategories, faqItems } from "@/data/faqs";
 import { PageHero } from "@/components/shared/page-hero";
 import { FaqAccordionClient } from "@/features/faq/faq-accordion-client";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
-import { buildPageMetadata } from "@/utils/seo";
+import { buildFaqJsonLd, buildPageMetadata } from "@/utils/seo";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
 
 export const metadata = buildPageMetadata({
-  title: "الأسئلة الشائعة",
+  title: "الأسئلة الشائعة عن الحجامة وفوائدها ومواضعها",
   description:
-    "إجابات واضحة ومختصرة حول مواعيد العمل، قسمَي الرجال والنساء، وسائل الدفع، والتواصل مع مركز نافذ للحجامة بالدمام.",
+    "إجابات واضحة وتوعوية على أكثر الأسئلة تداولًا حول فوائد الحجامة، أنواعها، مواضعها، أيام الحجامة، وسلامتها في مركز نافذ للحجامة بالدمام.",
   path: "/faq",
-  keywords: ["أسئلة شائعة عن الحجامة", "مواعيد مركز نافذ للحجامة"],
+  keywords: [
+    "أسئلة شائعة عن الحجامة",
+    "فوائد الحجامة",
+    "مواضع الحجامة",
+    "أيام الحجامة",
+  ],
 });
 
 export default function FaqPage() {
+  const faqJsonLd = buildFaqJsonLd(faqItems);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <PageHero
         eyebrow="الأسئلة الشائعة"
-        title="إجابات سريعة على أكثر الأسئلة تداولًا"
-        description="جمعنا لك الإجابات التشغيلية المؤكدة حول المواعيد والأقسام ووسائل الدفع، مع تمييز واضح للأسئلة الطبية التي تنتظر اعتماد المختصين."
+        title="إجابات شاملة على أكثر الأسئلة تداولًا"
+        description="جمعنا لك إجابات واضحة على جميع الاستفسارات الشائعة حول الحجامة وفوائدها وسلامتها والفئات المناسبة في مركز نافذ للحجامة."
         breadcrumbs={[
           { label: "الرئيسية", href: "/" },
           { label: "الأسئلة الشائعة" },

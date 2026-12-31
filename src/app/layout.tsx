@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
+import { FloatingCall } from "@/components/layout/floating-call";
 import { siteConfig } from "@/data/site";
 import { buildOrganizationJsonLd } from "@/utils/seo";
 
@@ -21,7 +22,6 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: siteConfig.seo.coreKeywords,
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name }],
   openGraph: {
@@ -71,6 +71,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <FloatingCall />
         <FloatingWhatsApp />
       </body>
     </html>

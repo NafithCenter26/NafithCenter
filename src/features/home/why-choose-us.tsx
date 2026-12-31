@@ -1,104 +1,104 @@
-import {
-  ShieldCheck,
-  Sparkles,
-  Clock,
-  CreditCard,
-  MapPin,
-  BookOpen,
-} from "lucide-react";
-import { SectionHeader } from "@/components/shared/section-header";
+import { Award } from "lucide-react";
 import {
   Reveal,
   StaggerContainer,
   StaggerItem,
-  SpotlightCard,
+  HeartbeatLine,
 } from "@/components/motion/primitives";
 
-const reasons = [
+const REASONS = [
   {
-    num: "01",
-    icon: ShieldCheck,
-    title: "خصوصية مستقلة للرجال والنساء",
+    title: "الأقدم والأكثر خبرة",
     description:
-      "فصل واضح في المساحات ومواعيد العمل بين قسم الرجال وقسم النساء لمنح كل مراجع راحة وخصوصية.",
+      "نمتلك سجلاً طويلاً وخبرة متراكمة تجعلنا من رواد الحجامة في المنطقة الشرقية، مما يمنحك الطمأنينة بأنك بين أيدٍ أمينة ومحترفة.",
   },
   {
-    num: "02",
-    icon: Sparkles,
-    title: "بيئة صحية هادئة ومنظمة",
+    title: "نواكب العلم ونحيي السنة",
     description:
-      "صالة استقبال مريحة وعيادات مرتبة كما توثقها الصور الحقيقية المرفقة من داخل المركز في الدمام.",
+      "ندمج بين الهدي النبوي الشريف في تطبيق الحجامة وأحدث الأبحاث والممارسات الطبية الحديثة لضمان أفضل النتائج العلاجية والوقائية.",
   },
   {
-    num: "03",
-    icon: Clock,
-    title: "مواعيد عمل واضحة ومباشرة",
+    title: "أعلى معايير التعقيم والسلامة",
     description:
-      "ساعات عمل ممتدة للرجال والنساء من السبت إلى الخميس مع عرض حالة الدوام المباشرة بتوقيت الدمام.",
+      "نستخدم أدوات معقمة ذات استخدام واحد لكل مراجع، ونطبق بروتوكولات طبية صارمة تضمن بيئة صحية وآمنة تماماً.",
   },
   {
-    num: "04",
-    icon: CreditCard,
-    title: "وسائل دفع إلكترونية مريحة",
+    title: "كادر طبي مرخص ومؤهل",
     description:
-      "إتاحة السداد السريع داخل المركز عبر بطاقات مدى (Mada) وVisa المؤكدة.",
+      "يشرف على جلستك نخبة من الممارسين الصحيين المعتمدين، مع تقييم دقيق لحالتك الصحية قبل البدء وتقديم إرشادات مخصصة لما بعد الجلسة.",
   },
   {
-    num: "05",
-    icon: BookOpen,
-    title: "محتوى توعوي منضبط ومراجع",
+    title: "خصوصية وراحة تامة",
     description:
-      "عدم نشر أي ادعاءات طبية أو تعليمات غير مراجعة بشريًا التزامًا بمصداقية المركز ووعي المراجعين.",
+      "نوفر لك بيئة هادئة ومجهزة بأعلى مستويات الراحة والخصوصية لتجربة استشفاء متكاملة.",
   },
-  {
-    num: "06",
-    icon: MapPin,
-    title: "خدمة الدمام والمنطقة الشرقية",
-    description:
-      "موقع يخدم المراجعين من الدمام والخبر والظهران، مع موقع واضح ومباشر عبر خرائط Google لسهولة الوصول والاتجاهات.",
-  },
-];
+] as const;
 
 export function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden section-padding bg-surface-subtle">
-      <div className="pointer-events-none absolute inset-0 bg-dot-pattern opacity-60" aria-hidden="true" />
+    <section id="why-us" className="section-padding scroll-mt-20 relative overflow-hidden bg-white text-brand-charcoal-dark">
+      {/* Subtle architectural background accents matching the site palette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-clinic-grid opacity-35"
+      />
+      <div
+        aria-hidden="true"
+        className="ambient-orb-crimson pointer-events-none -top-40 left-[-10%] absolute h-[480px] w-[480px] rounded-full opacity-55"
+      />
+      <div
+        aria-hidden="true"
+        className="ambient-orb-charcoal pointer-events-none -bottom-40 right-[-10%] absolute h-[440px] w-[440px] rounded-full"
+      />
+
       <div className="container relative">
-        <Reveal>
-          <SectionHeader
-            align="center"
-            eyebrow="مميزات المركز"
-            title="لماذا يختار المراجعون مركز نافذ للحجامة؟"
-            subtitle="نركز على تجربة هادئة، معلومات صادقة، وسهولة الوصول إلى كل ما يحتاجه المراجع قبل زيارته للمركز."
-          />
-        </Reveal>
+        <div className="mx-auto max-w-3xl">
+          <Reveal y={20} duration={0.55}>
+            <div className="flex flex-col items-center text-center">
+              <span className="section-eyebrow">
+                <Award className="h-3.5 w-3.5 text-brand-crimson" aria-hidden="true" />
+                مميزات المركز
+              </span>
 
-        <StaggerContainer className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
-          {reasons.map((item) => {
-            const Icon = item.icon;
-            return (
+              <h2 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-brand-charcoal-dark sm:text-3xl md:text-4xl">
+                لماذا تختار مركز نافذ للحجامة؟
+              </h2>
+
+              <div className="mt-2.5 w-48 sm:w-56">
+                <HeartbeatLine className="h-5 sm:h-6" strokeColor="#C41E28" opacity={0.75} />
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Clean editorial paragraphs (no boxed cards) */}
+          <StaggerContainer
+            className="mt-8 space-y-5 border-r-2 border-brand-crimson-muted pr-4 sm:mt-10 sm:space-y-6 sm:pr-6"
+            stagger={0.09}
+            delayChildren={0.08}
+          >
+            {REASONS.map((item) => (
               <StaggerItem key={item.title}>
-                <SpotlightCard className="h-full p-7">
-                  <div className="flex items-start justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-crimson-muted/60 bg-brand-crimson-soft text-brand-crimson transition-all duration-300 group-hover:scale-105 group-hover:bg-brand-crimson group-hover:text-white group-hover:shadow-sm">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono text-2xl font-bold tracking-tight text-brand-charcoal-muted/25 transition-colors duration-300 group-hover:text-brand-crimson/35">
-                      {item.num}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-6 text-lg font-bold text-brand-charcoal-dark">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-7 text-brand-charcoal-soft">
-                    {item.description}
-                  </p>
-                </SpotlightCard>
+                <p className="text-sm leading-8 text-brand-charcoal-soft sm:text-base sm:leading-9">
+                  <span
+                    className="ml-2 inline-block h-2 w-2 rounded-full bg-brand-crimson align-middle"
+                    aria-hidden="true"
+                  />
+                  <strong className="font-bold text-brand-charcoal-dark">
+                    {item.title}:{" "}
+                  </strong>
+                  {item.description}
+                </p>
               </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
+            ))}
+          </StaggerContainer>
+
+          {/* Closing statement */}
+          <Reveal delay={0.2} y={14} duration={0.55}>
+            <p className="mt-8 border-t border-surface-border pt-6 text-center text-base font-bold leading-8 text-brand-crimson sm:mt-10 sm:text-lg">
+              في مركز نافذ.. صحتك أمانة، وخبرتنا تضمن لك الأفضل.
+            </p>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

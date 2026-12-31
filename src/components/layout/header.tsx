@@ -18,6 +18,7 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
+  const [activeHash, setActiveHash] = React.useState<string>("");
   const whatsappUrl = buildWhatsAppUrl(
     "السلام عليكم، أرغب في الاستفسار أو حجز موعد في مركز نافذ للحجامة بالدمام."
   );
@@ -28,6 +29,50 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Track which homepage section is currently in view for active nav pill
+  React.useEffect(() => {
+    if (pathname !== "/") {
+      setActiveHash("");
+      return;
+    }
+
+    const sectionIds = mainNavigation
+      .map((item) => (item.href.startsWith("/#") ? item.href.slice(2) : null))
+      .filter((id): id is string => Boolean(id));
+
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const handleTopScroll = () => {
+      if (window.scrollY < 260) {
+        setActiveHash("");
+      }
+    };
+    window.addEventListener("scroll", handleTopScroll, { passive: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveHash(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => {
+      window.removeEventListener("scroll", handleTopScroll);
+      observer.disconnect();
+    };
+  }, [pathname]);
 
   React.useEffect(() => {
     setMobileOpen(false);
@@ -40,8 +85,24 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/" && !activeHash;
+    }
+    if (href.startsWith("/#")) {
+      const targetHash = href.slice(1);
+      if (pathname === "/") {
+        return activeHash === targetHash;
+      }
+      if (href === "/#faq") return pathname === "/faq";
+      if (href === "/#instructions") return pathname === "/instructions";
+      if (href === "/#services") return pathname.startsWith("/services");
+      if (href === "/#reviews") return pathname === "/reviews";
+      if (href === "/#inquiries") return pathname === "/contact";
+      return false;
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header
@@ -52,38 +113,7 @@ export function Header() {
           : "bg-white border-b border-surface-border"
       )}
     >
-      {/* Top utility bar (desktop) */}
-      <div className="hidden border-b border-white/10 bg-brand-charcoal-dark text-white/85 md:block">
-        <div className="container flex h-9 items-center justify-between text-xs">
-          <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-brand-crimson-muted" aria-hidden="true" />
-              {siteConfig.city}، {siteConfig.region}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-brand-crimson-muted" aria-hidden="true" />
-              الرجال: 7 ص – 11 م | النساء: 2 م – 10 م (السبت – الخميس)
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
-              dir="ltr"
-            >
-              <span>{siteConfig.contact.email}</span>
-              <Mail className="h-3.5 w-3.5 text-brand-crimson-muted" aria-hidden="true" />
-            </a>
-            <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
-            <SocialLinksRow
-              variant="dark"
-              includeEmail={false}
-              className="gap-1 [&_a]:h-6 [&_a]:w-6 [&_a]:rounded-md [&_a]:border-0 [&_a]:bg-transparent [&_svg]:h-3.5 [&_svg]:w-3.5"
-            />
-          </div>
-        </div>
-      </div>
+    
 
       {/* Main header bar */}
       <div className="container flex h-[74px] items-center justify-between gap-4">
@@ -98,7 +128,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors",
+                  "relative whitespace-nowrap rounded-xl px-2.5 py-2 text-[13px] font-semibold transition-colors",
                   active
                     ? "text-brand-crimson"
                     : "text-brand-charcoal-soft hover:text-brand-charcoal-dark"
@@ -194,6 +224,7 @@ export function Header() {
                       >
                         <Link
                           href={item.href}
+                          onClick={() => setMobileOpen(false)}
                           className={cn(
                             "flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors",
                             active
@@ -247,10 +278,9 @@ export function Header() {
                       buttonVariants({ variant: "outline", size: "md" }),
                       "w-full"
                     )}
-                    dir="ltr"
                   >
                     <Mail className="h-4 w-4 text-brand-crimson" />
-                    <span>{siteConfig.contact.email}</span>
+                    <span>تواصل عبر البريد الإلكتروني</span>
                   </a>
 
                   <div className="flex items-center justify-between pt-2">

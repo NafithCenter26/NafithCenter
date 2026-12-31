@@ -45,6 +45,8 @@ export async function generateMetadata({
     type: "article",
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt || article.publishedAt,
+    image: article.coverImage,
+    imageAlt: article.coverAlt || article.title,
   });
 }
 
@@ -60,12 +62,26 @@ export default async function ArticleDetailPage({
   }
 
   const related = getRelatedArticles(article.slug, article.category, 3);
+  const articleUrl = `${siteConfig.siteUrl}/blog/${article.slug}`;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+    ...(article.coverImage
+      ? {
+          image: [
+            article.coverImage.startsWith("http")
+              ? article.coverImage
+              : `${siteConfig.siteUrl}${article.coverImage}`,
+          ],
+        }
+      : {}),
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     author: {
@@ -74,6 +90,7 @@ export default async function ArticleDetailPage({
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${siteConfig.siteUrl}/#clinic`,
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",

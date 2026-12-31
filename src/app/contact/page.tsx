@@ -12,11 +12,16 @@ import { buildPageMetadata } from "@/utils/seo";
 import { cn } from "@/utils/cn";
 
 export const metadata = buildPageMetadata({
-  title: "تواصل معنا",
+  title: "حجز موعد حجامة بالدمام — التواصل والموقع والمواعيد",
   description:
-    "تواصل مع مركز نافذ للحجامة في الدمام عبر البريد الإلكتروني أو حسابات التواصل أو واتساب (فور تفعيل الرقم الرسمي)، واطلع على مواعيد العمل والموقع.",
+    "تواصل مع مركز نافذ للحجامة في حي الشعلة بالدمام لحجز موعد حجامة، والاطلاع على مواعيد قسمَي الرجال والنساء وخريطة الوصول لخدمة الدمام والخبر والظهران.",
   path: "/contact",
-  keywords: ["تواصل مركز نافذ للحجامة", "موقع مركز نافذ بالدمام", "مواعيد نافذ للحجامة"],
+  keywords: [
+    "حجز موعد حجامة بالدمام",
+    "مركز حجامة قريب مني",
+    "موقع مركز نافذ للحجامة",
+    "حجامة حي الشعلة الدمام",
+  ],
 });
 
 export default function ContactPage() {
@@ -66,9 +71,9 @@ export default function ContactPage() {
                       <h2 className="text-lg font-bold text-brand-charcoal-dark">
                         واتساب والحجز المباشر
                       </h2>
-                      <p className="text-xs text-brand-charcoal-soft" dir={whatsappUrl ? "ltr" : "rtl"}>
+                      <p className="text-xs text-brand-charcoal-soft">
                         {whatsappUrl
-                          ? siteConfig.contact.phoneNumber || "متاح الآن"
+                          ? "متاح الآن للتواصل والحجز المباشر"
                           : "الوسيلة الأساسية للحجز والاستفسار"}
                       </p>
                     </div>
@@ -115,9 +120,8 @@ export default function ContactPage() {
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
                       className="mt-0.5 block text-sm font-semibold text-brand-charcoal-dark hover:text-brand-crimson"
-                      dir="ltr"
                     >
-                      {siteConfig.contact.email}
+                      راسلنا عبر البريد الإلكتروني
                     </a>
                   </div>
                 </div>
@@ -126,15 +130,14 @@ export default function ContactPage() {
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand-crimson" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold text-brand-charcoal-muted">
-                      رقم الاتصال الهاتفي
+                      الاتصال الهاتفي
                     </p>
-                    {phoneHref && siteConfig.contact.phoneNumber ? (
+                    {phoneHref ? (
                       <a
                         href={phoneHref}
                         className="mt-0.5 block text-sm font-semibold text-brand-charcoal-dark hover:text-brand-crimson"
-                        dir="ltr"
                       >
-                        {siteConfig.contact.phoneNumber}
+                        اتصل الآن بالمركز
                       </a>
                     ) : (
                       <span className="mt-1 inline-block">

@@ -119,6 +119,32 @@
   background: radial-gradient(circle, rgba(42, 48, 48, 0.07) 0%, transparent 70%);
 }
 
+/* Unified color grading derived directly from the official Nafith logo palette (#C41E28 & #2A3030) */
+.brand-photo-grade {
+  filter: saturate(0.52) contrast(1.06);
+}
+
+.brand-photo-tint {
+  background: linear-gradient(
+    135deg,
+    rgba(196, 30, 40, 0.14) 0%,
+    rgba(42, 48, 48, 0.12) 52%,
+    rgba(27, 32, 33, 0.24) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+.brand-photo-tint-hero {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(196, 30, 40, 0.22) 0%, transparent 68%),
+    linear-gradient(
+      180deg,
+      rgba(27, 32, 33, 0.70) 0%,
+      rgba(42, 48, 48, 0.56) 50%,
+      rgba(27, 32, 33, 0.66) 100%
+    );
+}
+
 /* Premium shimmer CTA sheen */
 .btn-sheen {
   position: relative;

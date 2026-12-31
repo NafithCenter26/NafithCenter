@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowLeft,
   ShieldCheck,
@@ -18,14 +19,16 @@ import { FadeIn } from "@/components/motion/fade-in";
 import { buildPageMetadata } from "@/utils/seo";
 
 export const metadata = buildPageMetadata({
-  title: "الخدمات والأقسام",
+  title: "خدمات الحجامة في الدمام — الجافة والرطبة والمساجية والنسائية",
   description:
-    "تعرّف على أقسام الرجال والنساء في مركز نافذ للحجامة بالدمام والهيكل المخصص لإضافة تفاصيل الخدمات المعتمدة فور تأكيدها من إدارة المركز.",
+    "استعرض جميع خدمات مركز نافذ للحجامة بالدمام: الاستشارة الطبية المجانية، الحجامة الجافة، المساجية، الرطبة، الشاملة، والحجامة النسائية بخصوصية تامة.",
   path: "/services",
   keywords: [
     "خدمات الحجامة في الدمام",
+    "الحجامة الجافة",
+    "الحجامة الرطبة",
     "الحجامة النسائية بالدمام",
-    "قسم الرجال للحجامة",
+    "أنواع الحجامة",
   ],
 });
 
@@ -53,7 +56,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="الأقسام والخدمات"
         title="أقسام مركز نافذ للحجامة والخدمات المعتمدة"
-        description="تم تصميم هذه الصفحة وصفحات التفاصيل المستقلة لتكون مرنة وسهلة التحديث من ملف مركزي واحد، دون افتراض أي خدمة أو سعر قبل اعتماده رسميًا من المركز."
+        description="تعرّف على قسمَي الرجال والنساء وجميع خدمات الحجامة والاستشارة الطبية المتوفرة لدينا مع الأسعار المبدئية."
         breadcrumbs={[
           { label: "الرئيسية", href: "/" },
           { label: "الخدمات" },
@@ -70,7 +73,22 @@ export default function ServicesPage() {
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {services.map((service, idx) => (
               <FadeIn key={service.slug} delay={idx * 0.06}>
-                <article className="card-surface-hover flex h-full flex-col p-7">
+                <article className="card-surface-hover group flex h-full flex-col overflow-hidden">
+                  {service.image && (
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="relative block aspect-[16/9] w-full overflow-hidden bg-surface-muted"
+                    >
+                      <Image
+                        src={service.image}
+                        alt={service.imageAlt || service.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </Link>
+                  )}
+                  <div className="flex flex-1 flex-col p-7">
                   <div className="flex items-start justify-between gap-4">
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
@@ -81,9 +99,22 @@ export default function ServicesPage() {
                     >
                       <ServiceIcon name={service.iconName} />
                     </div>
-                    <Badge variant={service.isPlaceholder ? "pending" : "confirmed"}>
-                      {service.statusLabel}
-                    </Badge>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {service.priceLabel && (
+                        <span
+                          className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${
+                            service.priceLabel === "مجانًا"
+                              ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                              : "bg-brand-crimson-soft text-brand-crimson-dark ring-1 ring-brand-crimson-muted/70"
+                          }`}
+                        >
+                          {service.priceLabel}
+                        </span>
+                      )}
+                      <Badge variant={service.isPlaceholder ? "pending" : "confirmed"}>
+                        {service.statusLabel}
+                      </Badge>
+                    </div>
                   </div>
 
                   <p className="mt-4 text-xs font-semibold text-brand-charcoal-muted">
@@ -92,6 +123,14 @@ export default function ServicesPage() {
                   <h2 className="mt-1.5 text-xl font-bold text-brand-charcoal-dark">
                     {service.title}
                   </h2>
+                  {service.englishTitle && (
+                    <p
+                      dir="ltr"
+                      className="mt-0.5 text-right text-xs font-medium text-brand-charcoal-muted"
+                    >
+                      {service.englishTitle}
+                    </p>
+                  )}
                   <p className="mt-3 text-sm leading-7 text-brand-charcoal-soft sm:text-base">
                     {service.shortDescription}
                   </p>
@@ -114,6 +153,7 @@ export default function ServicesPage() {
                       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <WhatsAppButton size="sm" pendingLabel="استفسار وحجز" />
+                  </div>
                   </div>
                 </article>
               </FadeIn>

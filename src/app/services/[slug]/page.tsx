@@ -6,7 +6,7 @@ import { PageHero } from "@/components/shared/page-hero";
 import { PlaceholderNotice } from "@/components/shared/placeholder-notice";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { Badge } from "@/components/ui/badge";
-import { buildPageMetadata } from "@/utils/seo";
+import { buildPageMetadata, buildServiceJsonLd } from "@/utils/seo";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
 
@@ -29,9 +29,12 @@ export async function generateMetadata({
     });
   }
   return buildPageMetadata({
-    title: service.title,
+    title: `${service.title} في الدمام`,
     description: service.shortDescription,
     path: `/services/${service.slug}`,
+    image: service.image,
+    imageAlt: service.imageAlt || service.title,
+    keywords: [service.title, "الحجامة في الدمام", "مركز نافذ للحجامة"],
   });
 }
 
@@ -47,8 +50,14 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  const serviceJsonLd = buildServiceJsonLd(service);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       <PageHero
         eyebrow={service.category}
         title={service.title}

@@ -46,14 +46,13 @@ export async function ReviewsPreview() {
   const topReviews = summary.reviews.slice(0, 6);
 
   return (
-    <section className="section-padding border-b border-surface-border bg-surface-subtle">
+    <section id="reviews" className="section-padding scroll-mt-20 bg-surface-subtle">
       <div className="container">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeader
               eyebrow="آراء المراجعين على Google"
-              title="أفضل التقييمات الحقيقية لمركز نافذ للحجامة"
-              subtitle="تقييمات حقيقية موثقة ومرتّبة تلقائيًا حسب الأعلى تقييمًا من صفحة المركز الرسمية على خرائط Google."
+              title="التقييمات لمركز نافذ للحجامة"
             />
 
             <div className="flex shrink-0 flex-wrap items-center gap-3">
@@ -85,7 +84,7 @@ export async function ReviewsPreview() {
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              {googleReviewsUrl && (
+              {/* {googleReviewsUrl && (
                 <a
                   href={googleReviewsUrl}
                   target="_blank"
@@ -98,14 +97,20 @@ export async function ReviewsPreview() {
                   <span>خرائط Google</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
-              )}
+              )} */}
             </div>
           </div>
         </Reveal>
 
-        <StaggerContainer className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
+        <StaggerContainer
+          className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 pt-1 md:mx-0 md:mt-10 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
+          stagger={0.07}
+        >
           {topReviews.map((review) => (
-            <StaggerItem key={review.id}>
+            <StaggerItem
+              key={review.id}
+              className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
+            >
               <SpotlightCard className="flex h-full flex-col justify-between p-6 sm:p-7">
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -158,6 +163,8 @@ export async function ReviewsPreview() {
             </StaggerItem>
           ))}
         </StaggerContainer>
+
+       
       </div>
     </section>
   );

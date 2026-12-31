@@ -8,6 +8,9 @@ export type SocialPlatform =
   | "tiktok"
   | "snapchat"
   | "facebook"
+  | "x"
+  | "youtube"
+  | "maps"
   | "email";
 
 export type SocialLink = {
@@ -34,6 +37,10 @@ export type DepartmentHours = {
 export type ServiceItem = {
   slug: string;
   title: string;
+  englishTitle?: string;
+  priceLabel?: string;
+  image?: string;
+  imageAlt?: string;
   category: string;
   shortDescription: string;
   description: string;
